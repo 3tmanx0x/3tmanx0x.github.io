@@ -34,10 +34,10 @@
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <style>
-:root{--sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;--page:1160px;--ease:cubic-bezier(0.22,1,0.36,1);--r:12px;--r-lg:20px;--c-web:#2563eb;--c-android:#d97706;--c-network:#059669;--c-ad:#7c3aed}
+:root{--sans:"Plus Jakarta Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;--page:1160px;--ease:cubic-bezier(0.22,1,0.36,1);--r:12px;--r-lg:20px;--c-web:#2563eb;--c-android:#d97706;--c-network:#059669;--c-ad:#7c3aed}
 :root[data-theme="light"]{color-scheme:light;--bg:#FAF9F7;--surface:#FFFFFF;--surface-subtle:#F3F1ED;--fg:#18181B;--muted:#52525B;--faint:#71717A;--border:#E6E2DC;--line:#E6E2DC;--line-strong:#D6D1C9;--accent:#1B4D3E;--accent-hover:#143B2F;--accent-ink:#FFFFFF;--accent-soft:rgba(27,77,62,.10);--shadow:0 1px 3px rgba(0,0,0,.06);--shadow-lg:0 16px 40px rgba(24,24,27,.12);--header:rgba(250,249,247,.86)}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#141314;--surface:#1C1B1D;--surface-subtle:#242326;--fg:#F4F4F5;--muted:#A1A1AA;--faint:#71717A;--border:#2F2D32;--line:#2F2D32;--line-strong:#3F3D43;--accent:#22C55E;--accent-hover:#4ADE80;--accent-ink:#071A0E;--accent-soft:rgba(34,197,94,.14);--shadow:0 1px 3px rgba(0,0,0,.35);--shadow-lg:0 18px 44px rgba(0,0,0,.55);--header:rgba(20,19,20,.86)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -158,7 +158,8 @@ footer a:hover{color:var(--accent)}
 }
 @media(max-width:480px){.grid.c4{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-.plat-ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--surface-subtle);border:1px solid var(--border);margin-bottom:14px}.plat-ico svg{width:22px;height:22px;fill:var(--fg)}
+.plat-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#1b1c20;border:1px solid rgba(128,128,128,.28);margin-bottom:14px}.plat-ico img{width:24px;height:24px;display:block}
+h1{letter-spacing:-.035em}.sec-title{letter-spacing:-.03em}h3{letter-spacing:-.015em}
 </style>
 </head>
 <body>
@@ -285,11 +286,11 @@ footer a:hover{color:var(--accent)}
 <h2 class="sec-title" id="profiles-title">Find me online</h2>
 <p class="sub">Same handle everywhere: 3tmanx0x. The profiles below are the proof behind this page.</p>
 <div class="grid c3">
-<a class="card" href="https://hackerone.com/3tmanx0x" target="_blank" rel="noopener"><div class="plat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 3.5 5v6.2c0 5.2 3.6 9.7 8.5 11 4.9-1.3 8.5-5.8 8.5-11V5L12 1.8zm-1.2 15.9-3.4-3.4 1.5-1.5 1.9 1.9 4.3-4.3 1.5 1.5-5.8 5.8z"/></svg></div><div class="tag acc">HackerOne</div><h3 class="user">3tmanx0x</h3><p>Where I hunt and report. Real findings, submitted with full reproduction steps.</p></a>
-<a class="card" href="https://bugcrowd.com/3tmanx0x" target="_blank" rel="noopener"><div class="plat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 .6-.1 1.2-.2 1.7A6.9 6.9 0 0 1 22 17.5c0 .4-.4.7-.8.5L17.6 16a7 7 0 0 1-11.2 0L2.8 18c-.4.2-.8-.1-.8-.5A6.9 6.9 0 0 1 5.2 10.7C5.1 10.2 5 9.6 5 9a7 7 0 0 1 7-7zm0 3.5A3.5 3.5 0 1 0 12 12.5 3.5 3.5 0 0 0 12 5.5z"/></svg></div><div class="tag acc">Bugcrowd</div><h3 class="user">3tmanx0x</h3><p>Program testing across web and application targets.</p></a>
-<a class="card" href="https://github.com/3tmanx0x" target="_blank" rel="noopener"><div class="plat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></div><div class="tag acc">GitHub</div><h3 class="user">3tmanx0x</h3><p>Labs, projects and the code behind them.</p></a>
-<a class="card" href="https://www.linkedin.com/in/ahmed-m-etman-513992371/" target="_blank" rel="noopener"><div class="plat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.3zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></div><div class="tag acc">LinkedIn</div><h3>Ahmed M. Etman</h3><p>Experience, training certificates and background.</p></a>
-<a class="card" href="https://medium.com/@etmanahmed405" target="_blank" rel="noopener"><div class="plat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 12a6.8 6.8 0 1 1-13.5 0 6.8 6.8 0 0 1 13.5 0zM21 12c0 3.3-1.3 6-2.9 6S15.2 15.3 15.2 12s1.3-6 2.9-6S21 8.7 21 12zm3 0c0 2.9-.5 5.2-1.2 5.2S21.6 14.9 21.6 12s.5-5.2 1.2-5.2S24 9.1 24 12z" transform="scale(.92) translate(1 1)"/></svg></div><div class="tag acc">Medium</div><h3 class="user">@etmanahmed405</h3><p>Writeups and notes from hunting and lab work.</p></a>
+<a class="card" href="https://hackerone.com/3tmanx0x" target="_blank" rel="noopener"><div class="plat-ico"><img src="https://cdn.simpleicons.org/hackerone/ffffff" alt="HackerOne logo" width="24" height="24" loading="lazy"></div><div class="tag acc">HackerOne</div><h3 class="user">3tmanx0x</h3><p>Where I hunt and report. Real findings, submitted with full reproduction steps.</p></a>
+<a class="card" href="https://bugcrowd.com/3tmanx0x" target="_blank" rel="noopener"><div class="plat-ico"><img src="https://cdn.simpleicons.org/bugcrowd/F26522" alt="Bugcrowd logo" width="24" height="24" loading="lazy"></div><div class="tag acc">Bugcrowd</div><h3 class="user">3tmanx0x</h3><p>Program testing across web and application targets.</p></a>
+<a class="card" href="https://github.com/3tmanx0x" target="_blank" rel="noopener"><div class="plat-ico"><img src="https://cdn.simpleicons.org/github/ffffff" alt="GitHub logo" width="24" height="24" loading="lazy"></div><div class="tag acc">GitHub</div><h3 class="user">3tmanx0x</h3><p>Labs, projects and the code behind them.</p></a>
+<a class="card" href="https://www.linkedin.com/in/ahmed-m-etman-513992371/" target="_blank" rel="noopener"><div class="plat-ico"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg" alt="LinkedIn logo" width="24" height="24" loading="lazy"></div><div class="tag acc">LinkedIn</div><h3>Ahmed M. Etman</h3><p>Experience, training certificates and background.</p></a>
+<a class="card" href="https://medium.com/@etmanahmed405" target="_blank" rel="noopener"><div class="plat-ico"><img src="https://cdn.simpleicons.org/medium/ffffff" alt="Medium logo" width="24" height="24" loading="lazy"></div><div class="tag acc">Medium</div><h3 class="user">@etmanahmed405</h3><p>Writeups and notes from hunting and lab work.</p></a>
 </div>
 </section>
 
