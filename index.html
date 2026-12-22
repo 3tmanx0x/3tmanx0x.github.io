@@ -310,6 +310,50 @@ footer a:hover::after,.contact-rows a:hover::after{transform:scaleX(1);transform
  .marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
  .sec-title.clip-init,.sub-title.clip-init{clip-path:none;transform:none;opacity:1}
 }
+
+/* ===== Layer 3: fast reveals, elegant motion, definition popup ===== */
+/* Scroll lag fix: trigger early (JS rootMargin), shorter travel, no blur */
+.reveal{transform:translateY(14px);filter:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.pop{transform:translateY(12px)}
+.pop.visible{transition:opacity .45s var(--ease),transform .45s var(--ease),background-color .4s var(--ease),border-color .4s var(--ease),box-shadow .35s var(--ease)}
+.kicker::after{transition:transform .55s var(--ease) .08s}
+.sec-title.clip-init,.sub-title.clip-init{transform:translateY(8px);opacity:.4;transition:clip-path .55s var(--ease),transform .55s var(--ease),opacity .55s var(--ease)}
+#intro{animation:introOut .45s var(--ease) .4s forwards}
+.btn,.card,a.cred,.stat,.portrait-card img{will-change:auto}
+#cursorGlow{width:380px;height:380px;opacity:0}
+.hero>div:first-child>*{animation-duration:.55s}
+.portrait-card{animation-duration:.6s,7s}
+/* Elegant touches */
+.section{position:relative}
+.section::before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--accent-soft),var(--border),transparent);opacity:.9}
+.card::after,a.cred::after{content:"";position:absolute;top:0;left:18px;right:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--accent),#22c55e,transparent);transform:scaleX(0);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease);pointer-events:none}
+.card:hover::after,a.cred:hover::after{transform:scaleX(1);opacity:1}
+.plat-ico img{transition:transform .45s var(--ease)}
+a.card:hover .plat-ico img{transform:scale(1.12)}
+.tag{transition:letter-spacing .35s var(--ease)}
+.card:hover .tag{letter-spacing:.14em}
+.pills li{cursor:pointer;transition:transform .3s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease)}
+.pills li:hover{border-color:var(--accent);color:var(--fg)}
+.pills li:focus-visible,a.cred:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a.cred{cursor:pointer}
+.cred .view::after{content:" · tap for details";opacity:.75;font-weight:500}
+#skills .card{cursor:pointer}
+/* Definition popup */
+#defOverlay{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;background:var(--backdrop);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility .28s}
+#defOverlay.open{opacity:1;visibility:visible}
+#defBox{width:min(480px,100%);max-height:min(82vh,640px);overflow:auto;background:var(--surface);color:var(--fg);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);padding:28px;position:relative;transform:translateY(18px) scale(.97);opacity:0;transition:transform .32s var(--ease),opacity .32s var(--ease)}
+#defOverlay.open #defBox{transform:none;opacity:1}
+#defBox::before{content:"";position:absolute;top:0;left:24px;right:24px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--accent),#22c55e,transparent)}
+#defKicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 36px 8px 0}
+#defTitle{margin:0 36px 6px 0;font-size:23px;line-height:1.25;letter-spacing:-.02em}
+#defMeta{margin:0 0 14px;color:var(--muted);font-size:14px}
+#defBody{margin:0;color:var(--muted);line-height:1.7;font-size:15.5px}
+#defLink{display:none;margin-top:20px}
+#defLink.show{display:inline-flex}
+#defClose{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface-subtle);color:var(--fg);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .3s var(--ease),border-color .3s}
+#defClose:hover{transform:rotate(90deg);border-color:var(--accent)}
+@media(max-width:560px){#defBox{padding:24px 20px;border-radius:18px}#defTitle{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#defOverlay,#defBox{transition:none}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none;filter:none}</style></noscript>
 </head>
@@ -483,6 +527,17 @@ footer a:hover::after,.contact-rows a:hover::after{transform:scaleX(1);transform
 <a class="wa" href="https://wa.me/201120502998" target="_blank" rel="noopener" aria-label="Chat with Ahmed Etman on WhatsApp">
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.9 5.1 2.5 7.2L4 29l7.1-2.4c1.5.8 3.2 1.2 4.9 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.6.1.8-.2l1.2-1.4c.3-.3.5-.3.9-.2l2.7 1.3c.4.2.6.3.7.5 0 .1 0 .7-.2 1.3z"/></svg>
 </a>
+
+<div id="defOverlay" aria-hidden="true">
+<div id="defBox" role="dialog" aria-modal="true" aria-labelledby="defTitle">
+<button id="defClose" type="button" aria-label="Close">×</button>
+<p id="defKicker"></p>
+<h3 id="defTitle"></h3>
+<p id="defMeta"></p>
+<p id="defBody"></p>
+<a id="defLink" class="btn primary" href="#" target="_blank" rel="noopener">View on LinkedIn ↗</a>
+</div>
+</div>
 <button id="toTop" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-bg" cx="26" cy="26" r="23"></circle><circle class="ring-fg" cx="26" cy="26" r="23"></circle></svg><span class="arrow" aria-hidden="true">↑</span></button>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
@@ -491,8 +546,9 @@ var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
 document.documentElement.dataset.theme=next;
 try{localStorage.setItem('theme',next);}catch(e){}
 });
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.08});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px 22% 0px'});
 document.querySelectorAll('.reveal').forEach(function(s){io.observe(s);});
+setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*1.2)el.classList.add('visible');});},1200);
 document.getElementById('contactForm').addEventListener('submit',function(ev){
 ev.preventDefault();var f=new FormData(ev.target);
 var subject=encodeURIComponent(f.get('subject')||'Internship / portfolio contact');
@@ -509,13 +565,13 @@ var header=document.querySelector('header');
 function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
 bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
 header.classList.toggle('scrolled',h.scrollTop>10);}
-window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+var sTick=false;window.addEventListener('scroll',function(){if(!sTick){sTick=true;requestAnimationFrame(function(){onScroll();sTick=false;});}},{passive:true});onScroll();
 /* staggered pop for cards/stats/steps/timeline/pills */
 var groups=document.querySelectorAll('.grid,.cred-grid,.stats,.timeline,.steps,.pills');
 var popIO=new IntersectionObserver(function(es){es.forEach(function(e){
-if(e.isIntersecting){e.target.classList.add('visible');popIO.unobserve(e.target);var el=e.target;setTimeout(function(){el.style.transitionDelay='0ms';},1100);}});},{threshold:.12});
+if(e.isIntersecting){e.target.classList.add('visible');popIO.unobserve(e.target);var el=e.target;setTimeout(function(){el.style.transitionDelay='0ms';},650);}});},{threshold:0,rootMargin:'0px 0px 18% 0px'});
 groups.forEach(function(g){Array.prototype.forEach.call(g.children,function(el,i){
-el.classList.add('pop');el.style.transitionDelay=((i%6)*90)+'ms';popIO.observe(el);});});
+el.classList.add('pop');el.style.transitionDelay=((i%6)*45)+'ms';popIO.observe(el);});});
 /* card spotlight follows cursor */
 if(hoverable&&!reduced){
 document.querySelectorAll('.card,a.cred,.stat').forEach(function(el){
@@ -538,7 +594,7 @@ var start=null;function tick(ts){if(!start)start=ts;var t=Math.min((ts-start)/12
 var eased=1-Math.pow(1-t,3);el.textContent=Math.round(target*eased)+suffix;
 if(t<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);}
 var statIO=new IntersectionObserver(function(es){es.forEach(function(e){
-if(e.isIntersecting){countUp(e.target);statIO.unobserve(e.target);}});},{threshold:.5});
+if(e.isIntersecting){countUp(e.target);statIO.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px 12% 0px'});
 stats.forEach(function(el){statIO.observe(el);});
 /* rotating role words */
 var rw=document.getElementById('roleWord');
@@ -553,11 +609,11 @@ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* intro cleanup */
 var intro=document.getElementById('intro');
-if(intro){if(reduced){intro.remove();}else{setTimeout(function(){intro.remove();},1700);}}
+if(intro){if(reduced){intro.remove();}else{setTimeout(function(){intro.remove();},950);}}
 /* heading clip reveal */
 if(!reduced&&'IntersectionObserver' in window){
  var heads=document.querySelectorAll('.sec-title,.sub-title');
- var hIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('clip-visible');hIO.unobserve(e.target);}});},{threshold:.35});
+ var hIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('clip-visible');hIO.unobserve(e.target);}});},{threshold:.05,rootMargin:'0px 0px 15% 0px'});
  heads.forEach(function(h){h.classList.add('clip-init');hIO.observe(h);});
 }
 /* magnetic buttons + tilt on all cards (desktop) */
@@ -612,10 +668,10 @@ if(canvas&&!reduced){
  var ctx=canvas.getContext('2d'),pts=[],W=0,H=0,mouse={x:-9999,y:-9999},running=true,visible=true;
  function accentRGB(){return document.documentElement.dataset.theme==='light'?'23,87,63':'34,197,94';}
  function resize(){var r=canvas.parentElement.getBoundingClientRect();
-  var dpr=Math.min(window.devicePixelRatio||1,1.5);
+  var dpr=Math.min(window.devicePixelRatio||1,1.25);
   W=r.width;H=r.height;canvas.width=W*dpr;canvas.height=H*dpr;
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  var n=Math.max(24,Math.min(68,Math.round(W*H/17000)));
+  var n=Math.max(18,Math.min(44,Math.round(W*H/26000)));
   pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.7});}
  function step(){if(!running||!visible||document.hidden){requestAnimationFrame(step);return;}
   ctx.clearRect(0,0,W,H);var rgb=accentRGB();
@@ -627,8 +683,8 @@ if(canvas&&!reduced){
    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
    ctx.fillStyle='rgba('+rgb+',.55)';ctx.fill();
    for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
-    if(d<12100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
-     ctx.strokeStyle='rgba('+rgb+','+(.16*(1-d/12100))+')';ctx.lineWidth=1;ctx.stroke();}}}
+    if(d<8100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+     ctx.strokeStyle='rgba('+rgb+','+(.16*(1-d/8100))+')';ctx.lineWidth=1;ctx.stroke();}}}
   requestAnimationFrame(step);}
  resize();window.addEventListener('resize',resize,{passive:true});
  if(fine){canvas.parentElement.addEventListener('mousemove',function(ev){
@@ -637,6 +693,83 @@ if(canvas&&!reduced){
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(canvas);}
  requestAnimationFrame(step);
 }
+})();
+
+/* ===== Click definitions: skills, tools, certificates ===== */
+(function(){
+var DEFS={
+'Broken Access Control / IDOR':['Skill','When an application fails to check whether a user is allowed to reach a resource. IDOR (Insecure Direct Object Reference) is the classic form: changing an ID in a request to view or edit another user\u2019s data. I test this by replaying requests across accounts and roles.'],
+'Business Logic Testing':['Skill','Testing whether an application\u2019s own rules can be abused \u2014 prices, limits, coupons, workflows and race conditions. These flaws live in how features are meant to work, so scanners rarely find them; they need manual, step-by-step testing.'],
+'Authentication & Session Testing':['Skill','Checking how an application proves who you are and keeps you signed in: login flows, password reset, session tokens, timeouts and logout. Weaknesses here can let an attacker take over another account.'],
+'Manual Web Testing':['Method','Testing a web application by hand instead of relying on automated scanners: using the app like a real user, intercepting requests, and changing parameters, roles and order of steps to see where the server stops enforcing its rules.'],
+'Burp Suite':['Tool','The standard intercepting proxy for web security testing. It sits between the browser and the server so every request can be inspected, modified and replayed \u2014 the main tool I use for manual web and API testing.'],
+'Android App Assessment':['Skill','Reviewing an Android app and the APIs behind it: how it stores data on the device, how it talks to the server, and whether the server re-checks decisions the app already made. A tampered client should never be trusted.'],
+'Network Enumeration':['Skill','Mapping a network before attacking it: discovering live hosts, open ports and running services, then reading versions and configurations to find the weakest entry point. Enumeration first, exploitation second.'],
+'Active Directory':['Skill','Microsoft\u2019s directory service that manages users, computers and permissions in most company networks. I practice domain enumeration, privilege escalation and lateral movement in a self-built lab, including how each technique is detected and hardened against.'],
+'Linux':['Skill','The operating system behind most security tooling and servers. I use it daily for testing, scripting and lab work, and trained in Linux administration fundamentals with NTI.'],
+'Vulnerability Reporting':['Skill','Writing up a finding so a triager or developer can reproduce and fix it without guessing: exact steps, the account and role used, the request that proves it, and the real-world impact stated plainly.'],
+'Web Application Security':['What I test','Manual testing of websites and APIs with an intercepting proxy: authentication, session handling and authorization checked role by role, with closest attention to broken access control, IDOR and business-logic flaws.'],
+'Android Security':['What I test','Assessing Android apps and their backends: local storage, API traffic, and whether server-side checks hold when the client is modified.'],
+'Network Security':['What I test','Enumerating hosts and services, reading what is exposed, and following privilege-escalation paths the way an attacker already inside the network would.'],
+'Active Directory Security':['What I test','Domain enumeration, misconfigured permissions and lateral movement in a Windows domain \u2014 practiced end to end in a self-built lab, including detection and hardening.']
+};
+var CERTS={
+'1847633032':['Training certificate','Digital Egypt Pioneers Initiative (DEPI)','Web and mobile penetration testing training from Egypt\u2019s national DEPI program, covering web application testing methodology and the OWASP Top 10 \u2014 the ten most critical web application security risks.'],
+'232422078':['Training certificate','Red Team Leaders \u00b7 Issued Apr 2026','CCEP (Certified Cybersecurity Expert Professional) training from Red Team Leaders, covering ethical hacking fundamentals and practical, hands-on security testing.'],
+'1043849127':['Training certificate','National Telecommunication Institute (NTI) \u00b7 Issued Oct 2025','Linux Essentials training from NTI: Linux administration fundamentals, the command line, users and permissions, and everyday system administration.'],
+'763679266':['Training certificate','National Telecommunication Institute (NTI)','CEH (Certified Ethical Hacker) training from NTI, covering ethical hacking methodology, reconnaissance, scanning, and vulnerability assessment.'],
+'1988407163':['Training certificate','Information Technology Institute (ITI)','Back-end web development training from ITI using ASP.NET MVC \u2014 building web applications with models, views and controllers. Knowing how apps are built helps find where their security checks are missing.'],
+'597442839':['Training certificate','Information Technology Institute (ITI) \u00b7 Issued Jan 2025','Introduction to programming for the web from ITI: HTML for structure, CSS for styling, and JavaScript for interactivity, finished with a project.']
+};
+var overlay=document.getElementById('defOverlay'),box=document.getElementById('defBox'),
+kicker=document.getElementById('defKicker'),title=document.getElementById('defTitle'),
+meta=document.getElementById('defMeta'),body=document.getElementById('defBody'),
+link=document.getElementById('defLink'),closeBtn=document.getElementById('defClose'),lastFocus=null;
+function openDef(k,t,m,b,href){
+ kicker.textContent=k;title.textContent=t;meta.textContent=m||'';meta.style.display=m?'':'none';
+ body.textContent=b;
+ if(href){link.href=href;link.classList.add('show');}else{link.classList.remove('show');}
+ lastFocus=document.activeElement;
+ overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';closeBtn.focus();
+}
+function closeDef(){
+ overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');
+ document.body.style.overflow='';
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+closeBtn.addEventListener('click',closeDef);
+overlay.addEventListener('click',function(ev){if(ev.target===overlay)closeDef();});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&overlay.classList.contains('open'))closeDef();});
+/* skill pills */
+document.querySelectorAll('.pills li').forEach(function(li){
+ var name=li.textContent.trim(),d=DEFS[name];if(!d)return;
+ li.setAttribute('tabindex','0');li.setAttribute('role','button');
+ li.setAttribute('aria-haspopup','dialog');li.title='What is this?';
+ function go(){openDef(d[0],name,'',d[1]);}
+ li.addEventListener('click',go);
+ li.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}});
+});
+/* core-stack area cards */
+document.querySelectorAll('#skills .card').forEach(function(card){
+ var h=card.querySelector('h3');if(!h)return;
+ var name=h.textContent.trim(),d=DEFS[name];if(!d)return;
+ card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-haspopup','dialog');
+ function go(){openDef(d[0],name,'',d[1]);}
+ card.addEventListener('click',go);
+ card.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}});
+});
+/* certificates: popup first, LinkedIn link inside */
+document.querySelectorAll('a.cred').forEach(function(a){
+ var m=a.href.match(/Certifications\/(\d+)/),d=m?CERTS[m[1]]:null;
+ var h=a.querySelector('h3'),name=h?h.textContent.trim():'Certificate';
+ a.setAttribute('aria-haspopup','dialog');
+ a.addEventListener('click',function(ev){
+  ev.preventDefault();
+  if(d)openDef(d[0],name,d[1],d[2],a.href);
+  else openDef('Training certificate',name,'','Open the certificate on LinkedIn to verify it.',a.href);
+ });
+});
 })();
 </script>
 </body>
