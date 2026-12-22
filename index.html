@@ -256,10 +256,66 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px var(--accent-soft);transform:tra
  .reveal,.pop,.hero>div:first-child>*,.portrait-card{opacity:1!important;transform:none!important;filter:none!important}
  h1{color:var(--fg)}
 }
+
+/* ===== Animation layer 2 ===== */
+/* Page-load intro */
+#intro{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--bg);animation:introOut .8s var(--ease) .7s forwards}
+#intro .intro-mark{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-weight:800;font-size:26px;color:var(--accent-ink);background:linear-gradient(135deg,var(--accent),#22c55e);animation:introPop .7s var(--ease) both}
+#intro .intro-name{font-family:var(--mono);letter-spacing:.22em;text-transform:uppercase;font-size:13px;color:var(--muted);animation:introPop .7s var(--ease) .12s both}
+@keyframes introPop{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+/* Hero constellation canvas + grid */
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.6;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse 85% 80% at 50% 40%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 85% 80% at 50% 40%,#000 30%,transparent 78%)}
+[data-theme="dark"] #heroCanvas{opacity:.5}
+.hero>div{position:relative;z-index:1}
+.portrait-card{overflow:hidden}
+.portrait-card img{will-change:transform}
+/* Cursor glow (desktop only) */
+#cursorGlow{position:fixed;left:0;top:0;width:540px;height:540px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(circle,var(--accent-soft),transparent 62%);transition:opacity .5s var(--ease);will-change:transform}
+@media(hover:none),(pointer:coarse){#cursorGlow{display:none}}
+/* Magnetic buttons + card tilt */
+.btn{will-change:transform}
+.card,a.cred,.stat{will-change:transform;transform-style:preserve-3d}
+/* Skills marquee */
+.marquee{overflow:hidden;width:100%;margin-top:34px;padding:15px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marqueeMove 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 24px;white-space:nowrap}
+.marquee-track span i{font-style:normal;color:var(--accent);padding-right:48px}
+@keyframes marqueeMove{to{transform:translateX(-50%)}}
+/* Section heading clip reveal (class added by JS only) */
+.sec-title.clip-init,.sub-title.clip-init{clip-path:inset(0 100% 0 0);transform:translateY(16px);opacity:.25;transition:clip-path 1s var(--ease),transform 1s var(--ease),opacity 1s var(--ease)}
+.sec-title.clip-visible,.sub-title.clip-visible{clip-path:inset(0 0 0 0);transform:none;opacity:1}
+/* Link hover effects */
+footer a,.contact-rows a{position:relative;transition:color .3s var(--ease)}
+footer a::after,.contact-rows a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),#22c55e);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+footer a:hover,.contact-rows a:hover{color:var(--accent)}
+footer a:hover::after,.contact-rows a:hover::after{transform:scaleX(1);transform-origin:left}
+.logo{transition:transform .35s var(--ease)}
+.logo:hover{transform:translateY(-2px)}
+/* Back to top with progress ring */
+#toTop{position:fixed;left:20px;bottom:20px;z-index:110;width:52px;height:52px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--fg);cursor:pointer;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility .4s,border-color .3s;box-shadow:var(--shadow)}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{border-color:var(--accent);transform:translateY(-4px)}
+#toTop svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+#toTop svg.ring circle{fill:none;stroke-width:2.5}
+#toTop .ring-bg{stroke:var(--border)}
+#toTop .ring-fg{stroke:var(--accent);stroke-linecap:round}
+#toTop .arrow{font-size:18px;line-height:1;transition:transform .3s var(--ease)}
+#toTop:hover .arrow{transform:translateY(-3px)}
+@media(max-width:860px){#toTop{left:16px;bottom:16px;width:48px;height:48px}.marquee-track{animation-duration:22s}}
+@media(prefers-reduced-motion:reduce){
+ #intro{display:none}
+ #cursorGlow{display:none}
+ .marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+ .sec-title.clip-init,.sub-title.clip-init{clip-path:none;transform:none;opacity:1}
+}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none;filter:none}</style></noscript>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="intro-mark">AE</div><div class="intro-name">3tmanx0x</div></div>
+<div id="cursorGlow" aria-hidden="true"></div>
 <header><div class="nav-inner">
 <a class="logo" href="#top"><span class="mark">AE</span>Ahmed&nbsp;<span>Etman</span></a>
 <nav aria-label="Main"><ul>
@@ -272,6 +328,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px var(--accent-soft);transform:tra
 </div></header>
 <main id="top">
 <section class="wrap hero" aria-label="Introduction">
+<canvas id="heroCanvas" aria-hidden="true"></canvas>
 <div>
 <p class="eyebrow"><span class="dot"></span><span id="roleWord">Bug Hunter &amp; Penetration Tester</span></p>
 <h1>Ahmed M. Etman</h1>
@@ -299,6 +356,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px var(--accent-soft);transform:tra
 <div class="stat"><b>6</b><span>Training certificates completed</span></div>
 </div>
 
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Web Application Security<i>✦</i></span><span>Broken Access Control<i>✦</i></span><span>IDOR<i>✦</i></span><span>Business Logic<i>✦</i></span><span>Android Security<i>✦</i></span><span>Active Directory<i>✦</i></span><span>Network Enumeration<i>✦</i></span><span>Burp Suite<i>✦</i></span><span>HackerOne<i>✦</i></span><span>Bugcrowd<i>✦</i></span><span>Manual Testing<i>✦</i></span><span>Vulnerability Reporting<i>✦</i></span><span>Web Application Security<i>✦</i></span><span>Broken Access Control<i>✦</i></span><span>IDOR<i>✦</i></span><span>Business Logic<i>✦</i></span><span>Android Security<i>✦</i></span><span>Active Directory<i>✦</i></span><span>Network Enumeration<i>✦</i></span><span>Burp Suite<i>✦</i></span><span>HackerOne<i>✦</i></span><span>Bugcrowd<i>✦</i></span><span>Manual Testing<i>✦</i></span><span>Vulnerability Reporting<i>✦</i></span></div></div>
 <section class="wrap stack-strip section" id="skills" aria-labelledby="skills-title">
 <p class="kicker">Core stack</p>
 <h2 class="sec-title" id="skills-title">What I test</h2>
@@ -425,6 +483,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px var(--accent-soft);transform:tra
 <a class="wa" href="https://wa.me/201120502998" target="_blank" rel="noopener" aria-label="Chat with Ahmed Etman on WhatsApp">
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.9 5.1 2.5 7.2L4 29l7.1-2.4c1.5.8 3.2 1.2 4.9 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.6.1.8-.2l1.2-1.4c.3-.3.5-.3.9-.2l2.7 1.3c.4.2.6.3.7.5 0 .1 0 .7-.2 1.3z"/></svg>
 </a>
+<button id="toTop" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-bg" cx="26" cy="26" r="23"></circle><circle class="ring-fg" cx="26" cy="26" r="23"></circle></svg><span class="arrow" aria-hidden="true">↑</span></button>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('themeBtn').addEventListener('click',function(){
@@ -486,6 +545,98 @@ var rw=document.getElementById('roleWord');
 if(rw&&!reduced){var roles=['Bug Hunter & Penetration Tester','HackerOne & Bugcrowd Hunter','Web · Android · Network · AD','Access Control & Business Logic'];var ri=0;
 setInterval(function(){rw.classList.add('swap');setTimeout(function(){
 ri=(ri+1)%roles.length;rw.textContent=roles[ri];rw.classList.remove('swap');},360);},3400);}
+})();
+
+/* ===== Animation layer 2 ===== */
+(function(){
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+/* intro cleanup */
+var intro=document.getElementById('intro');
+if(intro){if(reduced){intro.remove();}else{setTimeout(function(){intro.remove();},1700);}}
+/* heading clip reveal */
+if(!reduced&&'IntersectionObserver' in window){
+ var heads=document.querySelectorAll('.sec-title,.sub-title');
+ var hIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('clip-visible');hIO.unobserve(e.target);}});},{threshold:.35});
+ heads.forEach(function(h){h.classList.add('clip-init');hIO.observe(h);});
+}
+/* magnetic buttons + tilt on all cards (desktop) */
+if(fine&&!reduced){
+ document.querySelectorAll('.btn').forEach(function(el){
+  el.addEventListener('mousemove',function(ev){var r=el.getBoundingClientRect();
+   var dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2);
+   el.style.transition='transform .12s ease-out';
+   el.style.transform='translate('+(dx*.18)+'px,'+(dy*.3-2)+'px)';});
+  el.addEventListener('mouseleave',function(){el.style.transition='';el.style.transform='';});
+ });
+ document.querySelectorAll('.card,a.cred,.stat').forEach(function(el){
+  el.addEventListener('mousemove',function(ev){var r=el.getBoundingClientRect();
+   var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+   el.style.transform='perspective(850px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateY(-7px) scale(1.012)';});
+  el.addEventListener('mouseleave',function(){el.style.transform='';});
+ });
+ /* cursor glow follower with easing */
+ var glow=document.getElementById('cursorGlow');
+ if(glow){var gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy,raf=null;
+  function loop(){gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;
+   glow.style.transform='translate3d('+(gx-270)+'px,'+(gy-270)+'px,0)';
+   if(Math.abs(tx-gx)>.5||Math.abs(ty-gy)>.5){raf=requestAnimationFrame(loop);}else{raf=null;}}
+  window.addEventListener('mousemove',function(ev){tx=ev.clientX;ty=ev.clientY;glow.style.opacity='1';
+   if(!raf)raf=requestAnimationFrame(loop);},{passive:true});
+  document.documentElement.addEventListener('mouseleave',function(){glow.style.opacity='0';});
+ }
+}
+/* back-to-top progress ring + portrait parallax (rAF-throttled scroll) */
+var toTop=document.getElementById('toTop');
+var ring=toTop?toTop.querySelector('.ring-fg'):null;
+var CIRC=2*Math.PI*23;
+if(ring){ring.style.strokeDasharray=CIRC;ring.style.strokeDashoffset=CIRC;}
+var portraitImg=document.querySelector('.portrait-card img');
+var ticking=false;
+function onScroll2(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+ var prog=max>0?h.scrollTop/max:0;
+ if(toTop)toTop.classList.toggle('show',h.scrollTop>600);
+ if(ring)ring.style.strokeDashoffset=CIRC*(1-prog);
+ if(portraitImg&&!reduced){var r=portraitImg.getBoundingClientRect();
+  var off=(r.top+r.height/2-innerHeight/2)*-.045;
+  off=Math.max(-16,Math.min(16,off));
+  portraitImg.style.transform='translateY('+off+'px) scale(1.14)';}
+ ticking=false;}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll2);}},{passive:true});
+window.addEventListener('resize',onScroll2,{passive:true});
+onScroll2();
+if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});});
+/* hero constellation particles */
+var canvas=document.getElementById('heroCanvas');
+if(canvas&&!reduced){
+ var ctx=canvas.getContext('2d'),pts=[],W=0,H=0,mouse={x:-9999,y:-9999},running=true,visible=true;
+ function accentRGB(){return document.documentElement.dataset.theme==='light'?'23,87,63':'34,197,94';}
+ function resize(){var r=canvas.parentElement.getBoundingClientRect();
+  var dpr=Math.min(window.devicePixelRatio||1,1.5);
+  W=r.width;H=r.height;canvas.width=W*dpr;canvas.height=H*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  var n=Math.max(24,Math.min(68,Math.round(W*H/17000)));
+  pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.7});}
+ function step(){if(!running||!visible||document.hidden){requestAnimationFrame(step);return;}
+  ctx.clearRect(0,0,W,H);var rgb=accentRGB();
+  for(var i=0;i<pts.length;i++){var p=pts[i];
+   p.x+=p.vx;p.y+=p.vy;
+   if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+   var mdx=p.x-mouse.x,mdy=p.y-mouse.y,md=Math.hypot(mdx,mdy);
+   if(md<120&&md>0){p.x+=mdx/md*.6;p.y+=mdy/md*.6;}
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
+   ctx.fillStyle='rgba('+rgb+',.55)';ctx.fill();
+   for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+    if(d<12100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+     ctx.strokeStyle='rgba('+rgb+','+(.16*(1-d/12100))+')';ctx.lineWidth=1;ctx.stroke();}}}
+  requestAnimationFrame(step);}
+ resize();window.addEventListener('resize',resize,{passive:true});
+ if(fine){canvas.parentElement.addEventListener('mousemove',function(ev){
+   var r=canvas.getBoundingClientRect();mouse.x=ev.clientX-r.left;mouse.y=ev.clientY-r.top;},{passive:true});
+  canvas.parentElement.addEventListener('mouseleave',function(){mouse.x=-9999;mouse.y=-9999;});}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(canvas);}
+ requestAnimationFrame(step);
+}
 })();
 </script>
 </body>
