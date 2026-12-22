@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ahmedetman20.github.io/sitemap.xml
+Sitemap: https://3tmanx0x.vercel.app/sitemap.xml
